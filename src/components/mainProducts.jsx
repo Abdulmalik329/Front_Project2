@@ -109,47 +109,55 @@ const MainProducts = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
-      {/* Header */}
       <div className="flex items-center justify-between mb-6 md:mb-8">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#2C3E3A]">
           Our products.
         </h2>
         <NavLink
           to="/products"
-          className="text-[#359740] hover:text-[#2E7D32] transition text-sm font-medium"
+          className="text-[#359740] hover:text-[#2E7D32] transition text-sm font-medium border rounded-xl border-gray-400 w-[130px] h-[51px] flex items-center justify-center"
         >
           View all ({productsData.length})
         </NavLink>
       </div>
 
-      {/* Category Tabs - Horizontal Scroll */}
       <div className="flex gap-2 md:gap-3 mb-6 md:mb-8 overflow-x-auto scrollbar-hide pb-2">
         {categoriesData.map((category) => (
           <button
             key={category.id}
             onClick={() => setActiveTab(category.id)}
-            className={`flex items-center gap-2 px-4 py-3 rounded-xl border-2 whitespace-nowrap transition flex-shrink-0 ${
-              activeTab === category.id
-                ? "bg-[#359740] text-white border-[#359740]"
-                : "bg-white text-[#70737C] border-gray-200 hover:border-[#359740]"
-            }`}
+            className={`
+              flex items-center justify-center gap-2 
+              px-4 py-2.5 
+              rounded-xl border-2 
+              whitespace-nowrap transition 
+              flex-shrink-0
+              min-w-[100px]
+              lg:min-w-[140px]
+              h-[44px]
+              lg:h-[52px]
+              ${
+                activeTab === category.id
+                  ? "bg-[#359740] text-white border-[#359740]"
+                  : "bg-white text-[#70737C] border-gray-200 hover:border-[#359740]"
+              }
+            `}
           >
             <img
               src={category.icon}
               alt={category.name}
-              className={`w-5 h-5 ${
+              className={`w-4 h-4 lg:w-5 lg:h-5 ${
                 activeTab === category.id ? "brightness-0 invert" : ""
               }`}
             />
-            <span className="text-xs md:text-sm font-medium">
+            <span className="text-xs lg:text-sm font-medium">
               {category.name}
             </span>
           </button>
         ))}
       </div>
 
-      {/* Products Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {filteredProducts.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -163,7 +171,6 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-6 hover:shadow-xl transition-all duration-300 flex flex-col">
-      {/* Image Container */}
       <div className="relative mb-4">
         <img
           src={product.image}
@@ -171,7 +178,6 @@ const ProductCard = ({ product }) => {
           className="w-full h-48 md:h-64 object-contain"
         />
 
-        {/* Favorite Icon */}
         <button
           onClick={() => setIsFavorite(!isFavorite)}
           className="absolute top-0 right-0 p-2 rounded-full bg-white shadow-md hover:scale-110 transition"
@@ -193,7 +199,6 @@ const ProductCard = ({ product }) => {
           </svg>
         </button>
 
-        {/* Hot Badge */}
         {product.isHot && (
           <div className="absolute top-0 left-0 bg-red-500 text-white px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1">
             🔥 HOT
@@ -201,7 +206,6 @@ const ProductCard = ({ product }) => {
         )}
       </div>
 
-      {/* Rating */}
       <div className="flex items-center gap-1 mb-2">
         {[...Array(5)].map((_, i) => (
           <svg
@@ -219,12 +223,10 @@ const ProductCard = ({ product }) => {
         </span>
       </div>
 
-      {/* Title */}
       <h3 className="text-sm md:text-base text-[#2C3E3A] font-medium mb-3 md:mb-4 line-clamp-2 flex-grow">
         {product.title}
       </h3>
 
-      {/* Price & Cart */}
       <div className="flex items-center justify-between mt-auto">
         <div className="flex flex-col gap-1">
           {product.oldPrice && (
